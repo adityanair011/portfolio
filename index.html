@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Aditya Nair portfolio</title>
-<meta name="claude:search" content="Architecture portfolio website for Aditya Nair, a student at the University of Illinois Urbana-Champaign. Six projects open from a facade of colored vertical fins, each with drawings, renders and text, plus about, experience, photography and contact sections. Drawings enlarge on click, and a honeycomb roof can be reshaped with sliders.">
+<meta name="claude:search" content="Architecture portfolio website for Aditya Nair, a student at the University of Illinois Urbana-Champaign. Six projects open from a facade of colored vertical fins, each with drawings, renders and text, plus about, experience, photography and contact sections. Drawings enlarge on click, a honeycomb roof can be reshaped with sliders, and a form can be shaped by dragging two hands.">
 <meta name="description" content="Aditya Nair, architecture student at the University of Illinois Urbana-Champaign, working between spatial design and computation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -186,7 +186,14 @@
 <header class="band"><div><h1 tabindex="-1">Studies</h1><p class="intro">Two shorter explorations: one turns hand gestures into architecture, the other limits itself to cutting, folding, and bending.</p><dl><div><dt>Project</dt><dd>Form experiments</dd></div><div><dt>Tools</dt><dd>MediaPipe, TouchDesigner, Rhino, paper models</dd></div></dl></div>
 <a class="lead" href="img/fold-1.jpg"><img src="img/fold-1.jpg" width="722" height="819" loading="lazy" alt="Folded, striped pavilion with two figures and trees on a peach ground"></a></header>
 <div class="body">
-<div class="text"><h2>Hand gestures to architecture</h2><div><p>MediaPipe tracks 21 skeletal keypoints on each hand and feeds them into TouchDesigner, so gestures drive parametric geometry in real time. Pinch distance controls extrusion height, two-hand spread governs array density, and rotation sets the twist angle.</p><p>The fingertips anchor the corners of each form. The goal was not precision but a felt vocabulary: gestures that produce forms intuitively rather than mechanically.</p></div></div>
+<div class="text"><h2>Hand gestures to architecture</h2><div><p>MediaPipe tracks 21 skeletal keypoints on each hand and feeds them into TouchDesigner, so gestures drive parametric geometry in real time. An array of lines joins each fingertip to its match on the other hand. Pinch distance controls extrusion height, and rotation sets the twist angle.</p><p>The fingertips anchor the corners of each form. The goal was not precision but a felt vocabulary: gestures that produce forms intuitively rather than mechanically.</p></div></div>
+<figure class="film"><video src="video/hands-output.mp4" poster="img/video-output.jpg" width="1330" height="734" muted loop playsinline controls preload="none" aria-label="Screen recording: two sets of tracked hand points with shaded surfaces stretched between the fingertips"></video><figcaption>The study in use: surfaces stretch between the tracked fingertips as the hands move. Recording edited for length.</figcaption></figure>
+<figure class="film"><video src="video/hands-network.mp4" poster="img/video-network.jpg" width="1874" height="640" muted loop playsinline controls preload="none" aria-label="Screen recording: the TouchDesigner network running, from webcam input on the left to the finished form on the right"></video><figcaption>Behind the scenes: the live TouchDesigner network, from webcam and hand tracking on the left to the output on the right</figcaption></figure>
+<div class="lab"><div class="controls"><h2>Shape it by hand</h2><p>Drag either hand, or use the sliders. This is a simplified browser version of the camera-tracked study above.</p>
+<div class="presets" role="group" aria-label="Gestures from the study"><button type="button" data-g="house" aria-pressed="true">Pinch and draw</button><button type="button" data-g="table" aria-pressed="false">Palm and twist</button><button type="button" data-g="tent" aria-pressed="false">Push outward</button></div>
+<label for="gp">Pinch sets height <output id="gpo"></output></label><input id="gp" type="range" min="0" max="100" step="1" value="75">
+<label for="gt">Rotation sets twist <output id="gto"></output></label><input id="gt" type="range" min="0" max="180" step="1" value="20"></div>
+<svg id="hands" viewBox="0 0 640 520" role="img" aria-label="Two tracked hands with a form stretched between their fingertips, one line joining each matching pair"></svg></div>
 <div class="row ">
 <figure style="--r:0.581"><a href="img/g1.jpg"><img src="img/g1.jpg" width="464" height="799" loading="lazy" alt="Pinch and vertical draw"></a><figcaption>Pinch and vertical draw</figcaption></figure>
 <figure style="--r:1.846"><a href="img/g-house.jpg"><img src="img/g-house.jpg" width="766" height="415" loading="lazy" alt="Becomes a concept house or retreat"></a><figcaption>Becomes a concept house or retreat</figcaption></figure>
@@ -198,9 +205,6 @@
 <div class="row ">
 <figure style="--r:2.142"><a href="img/g3.jpg"><img src="img/g3.jpg" width="968" height="452" loading="lazy" alt="Outward push and slender twist"></a><figcaption>Outward push and slender twist</figcaption></figure>
 <figure style="--r:1.768"><a href="img/g-tent.jpg"><img src="img/g-tent.jpg" width="799" height="452" loading="lazy" alt="Becomes a tent canopy pavilion"></a><figcaption>Becomes a tent canopy pavilion</figcaption></figure>
-</div>
-<div class="row ">
-<figure style="--r:2.890"><a href="img/g-td.jpg"><img src="img/g-td.jpg" width="815" height="282" loading="lazy" alt="The TouchDesigner network"></a><figcaption>The TouchDesigner network</figcaption></figure>
 </div>
 <div class="text"><h2>Cut, fold, bend</h2><div><p>A freshman year study that iterated through designs made only with cut, fold, and bend operations in Rhino, then in paper. The idea was to keep the rules simple and the design decisions intentional.</p></div></div>
 <div class="row pair">

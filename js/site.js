@@ -68,4 +68,105 @@ const draw = () => {
 };
 ['hr', 'hw', 'hd', 'ha'].forEach(i => $('#' + i).addEventListener('input', draw));
 draw();
+
+// Hand gestures: two 21-point hands, with a form lofted between their fingertips, one line per matching pair.
+// Pinch opens the fingertips (height); rotation twists one end against the other.
+const poses = {
+  house: { a: [285, 125], b: [355, 395], pinch: 75, twist: 20 },
+  table: { a: [320, 120], b: [320, 400], pinch: 60, twist: 150 },
+  tent: { a: [125, 325], b: [515, 205], pinch: 25, twist: 95 }
+};
+const svg = $('#hands'), NS = 'http://www.w3.org/2000/svg';
+const node = (t, o, to = svg) => { const e = document.createElementNS(NS, t); for (const k in o) e.setAttribute(k, o[k]); return to.appendChild(e); };
+const form = node('g', {}), grips = ['a', 'b'].map(h => {
+  const g = node('g', { class: 'grip' });
+  node('circle', { r: 78, fill: 'transparent' }, g);
+  node('g', { 'pointer-events': 'none' }, g);
+  g.dataset.h = h;
+  return g;
+});
+let pose = structuredClone(poses.house), tween = 0;
+const gap = p => Math.hypot(p.b[0] - p.a[0], p.b[1] - p.a[1]);
+const hold = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const inside = ([x, y]) => [hold(x, 110, 530), hold(y, 105, 415)];
+const drawHands = () => {
+  const { a, b, pinch, twist } = pose, d = gap(pose), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d], v = [-u[1], u[0]];
+  // along the axis, across it, and in depth, flattened to the page
+  const at = (o, l, c, z) => [o[0] + u[0] * l + v[0] * c + z * .42, o[1] + u[1] * l + v[1] * c - z * .3];
+  const high = 18 + pinch * 1.05, deep = 60;
+  const ring = (dir, k) => [0, 1, 2, 3, 4].map(i => { const q = (i * 72 - 90 + dir * twist / 2) * Math.PI / 180; return [high * k * Math.cos(q), deep * k * Math.sin(q)]; });
+  const ends = [ring(-1, 1), ring(1, 1)];
+  const steps = 15; // slices only for depth sorting; they are not drawn
+  const sections = Array.from({ length: steps }, (_, i) => {
+    const t = i / (steps - 1);
+    return ends[0].map((p, f) => { const q = ends[1][f], c = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t; return [...at(a, d * t, c, z), z]; });
+  });
+  const pts = l => l.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const faces = [];
+  for (let i = 0; i < steps - 1; i++) for (let f = 0; f < 5; f++) {
+    const q = [sections[i][f], sections[i][(f + 1) % 5], sections[i + 1][(f + 1) % 5], sections[i + 1][f]];
+    faces.push([q.reduce((s, p) => s + p[2], 0), q, f]);
+  }
+  faces.sort((p, q) => q[0] - p[0]);
+  const tone = ['#ffffff', '#f3d3bd', '#dd9a72', '#ecba9b', '#fbeee5'];
+  form.innerHTML = '<g opacity=".85">' + faces.map(([, q, f]) => `<polygon points="${pts(q)}" fill="${tone[f]}" stroke="${tone[f]}" stroke-width=".8"/>`).join('') + '</g>' +
+    [0, 1, 2, 3, 4].map(f => `<polyline points="${pts([sections[0][f], sections[steps - 1][f]])}" fill="none" stroke="#8f3a0e" stroke-width="1.8"/>`).join('') +
+    [sections[0], sections[steps - 1]].map(s => `<polygon points="${pts(s)}" fill="none" stroke="#8f3a0e" stroke-width="1.8"/>`).join('');
+  grips.forEach((g, n) => {
+    const o = n ? b : a, out = n ? 1 : -1, wrist = at(o, out * 82, 0, 0), base = ring(out, .5);
+    const line = [], dots = [wrist];
+    ends[n].forEach((tip, f) => {
+      const finger = [0, .4, .72, 1].map(t => at(o, out * 46 * (1 - t), base[f][0] + (tip[0] - base[f][0]) * Math.sqrt(t), base[f][1] + (tip[1] - base[f][1]) * Math.sqrt(t)));
+      line.push(pts([wrist, ...finger])); dots.push(...finger);
+    });
+    const c = at(o, out * 30, 0, 0);
+    g.firstChild.setAttribute('cx', c[0]); g.firstChild.setAttribute('cy', c[1]);
+    g.lastChild.innerHTML = line.map(l => `<polyline points="${l}" fill="none" stroke="#1d1a17" stroke-width="1.6"/>`).join('') +
+      dots.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i && i % 4 === 0 ? 5.5 : 3.6}" fill="#1d1a17"/>`).join('');
+  });
+  $('#gp').value = pinch; $('#gt').value = twist;
+  $('#gpo').value = Math.round(pinch) + '%'; $('#gto').value = Math.round(twist) + '°';
+};
+const chips = [...document.querySelectorAll('[data-g]')];
+const press = k => chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.g === k));
+const byHand = () => { cancelAnimationFrame(tween); press(''); };
+chips.forEach(c => c.onclick = () => {
+  cancelAnimationFrame(tween); press(c.dataset.g);
+  const from = structuredClone(pose), to = poses[c.dataset.g], start = performance.now();
+  const long = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 600;
+  const step = now => {
+    const t = hold((now - start) / long, 0, 1), e = t * t * (3 - 2 * t), mix = (x, y) => x + (y - x) * e;
+    pose = { a: from.a.map((x, i) => mix(x, to.a[i])), b: from.b.map((x, i) => mix(x, to.b[i])), pinch: mix(from.pinch, to.pinch), twist: mix(from.twist, to.twist) };
+    drawHands();
+    if (t < 1) tween = requestAnimationFrame(step);
+  };
+  tween = requestAnimationFrame(step);
+});
+$('#gp').addEventListener('input', e => { byHand(); pose.pinch = +e.target.value; drawHands(); });
+$('#gt').addEventListener('input', e => { byHand(); pose.twist = +e.target.value; drawHands(); });
+grips.forEach(g => {
+  let off = null;
+  const where = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [p.x, p.y]; };
+  g.onpointerdown = e => { byHand(); g.setPointerCapture(e.pointerId); const p = where(e), o = pose[g.dataset.h]; off = [o[0] - p[0], o[1] - p[1]]; e.preventDefault(); };
+  g.onpointermove = e => {
+    if (!off) return;
+    const p = where(e), next = { ...pose, [g.dataset.h]: inside([p[0] + off[0], p[1] + off[1]]) }, d = gap(next);
+    if (d >= 140 && d <= 420) { pose = next; drawHands(); }
+  };
+  g.onpointerup = g.onpointercancel = () => { off = null; };
+});
+drawHands();
+}
+
+// Recordings are silent: play them while on screen, unless the visitor paused them or prefers less motion.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const seen = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) { if (!v.dataset.held) v.play().catch(() => {}); }
+    else if (!v.paused) { v.dataset.auto = 1; v.pause(); }
+  }), { threshold: .4 });
+  document.querySelectorAll('.film video').forEach(v => {
+    v.addEventListener('pause', () => { if (v.dataset.auto) delete v.dataset.auto; else v.dataset.held = 1; });
+    v.addEventListener('play', () => { delete v.dataset.held; });
+    seen.observe(v);
+  });
 }
