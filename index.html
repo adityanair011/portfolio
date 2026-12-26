@@ -3,27 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Aditya Nair portfolio</title>
-<meta name="claude:search" content="Architecture portfolio website for Aditya Nair, a student at the University of Illinois Urbana-Champaign. Six projects open from a facade of colored vertical fins, each with drawings, renders and text, plus about, experience, photography and contact sections. Drawings enlarge on click, a honeycomb roof can be reshaped with sliders, and a form can be shaped by dragging two hands.">
+<meta name="claude:search" content="Architecture portfolio website for Aditya Nair, a student at the University of Illinois Urbana-Champaign. The home page features the Round Barn Heritage Center; an All work page opens seven projects from a facade of colored vertical fins, each with drawings, renders and text, plus about, experience, photography and contact sections. Drawings enlarge on click, short videos show the work in motion, a honeycomb roof can be reshaped with sliders, and a form can be shaped by dragging two hands.">
 <meta name="description" content="Aditya Nair, architecture student at the University of Illinois Urbana-Champaign, working between spatial design and computation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Anton&display=swap">
-<link rel="stylesheet" href="css/site.css?v=e1717c2b">
+<link rel="stylesheet" href="css/site.css?v=71f2b043">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <header class="top"><a class="name" href="#home">Aditya Nair</a><nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#photography">Photography</a><a href="#contact">Contact</a></nav></header>
 <main>
 <div id="home">
-<section class="hero"><div class="title"><h1 tabindex="-1">Aditya Nair</h1><p>Architecture student at the University of Illinois Urbana-Champaign, working where spatial design meets computation.</p></div>
-<nav class="fins" id="work" aria-label="Projects">
-<a class="fin c-school" href="#school"><span>Elementary school</span><img src="img/school-facade.jpg" alt="Brick school facade with coloured vertical fins, seen from the street at sunset"></a>
-<a class="fin c-canopy" href="#canopy"><span>Webbed canopy</span><img src="img/canopy-walk.jpg" alt="Timber rooftop walkway curving under a translucent canopy at sunset"></a>
-<a class="fin c-truss" href="#truss"><span>Truss bridge</span><img src="img/truss-photo.jpg" alt="Two hands steadying an arched timber truss bridge model"></a>
-<a class="fin c-honeycomb" href="#honeycomb"><span>Honeycomb roof</span><img src="img/hex-roof.jpg" alt="Tilted white roof plane perforated by a honeycomb grid"></a>
-<a class="fin c-tar-creek" href="#tar-creek"><span>Tar Creek</span><img src="img/tar-b.jpg" alt="Section perspective of stilted structures linked by bridges across a valley"></a>
-<a class="fin c-studies" href="#studies"><span>Studies</span><img src="img/fold-1.jpg" alt="Folded, striped pavilion with two figures and trees on a peach ground"></a>
-</nav></section>
+<section class="hero front"><div class="title"><h1 tabindex="-1">Aditya Nair</h1><p>Architecture student at the University of Illinois Urbana-Champaign, working where spatial design meets computation.</p></div>
+<div class="feature"><h2>Round Barn Heritage Center</h2><p>A children’s museum that folds a new terrain around a historic barn in Champaign, Illinois.</p><p class="go"><a href="#round-barn">View this project</a><a href="#work">See all work</a></p></div>
+<a class="view" href="#round-barn" tabindex="-1" aria-hidden="true"><img src="img/barn-section.jpg" width="3000" height="812" alt=""></a></section>
 
 <section class="about" id="about"><img class="portrait" src="img/portrait.jpg" width="597" height="597" alt="Portrait of Aditya Nair"><div><h2>Logically sound, architecturally compelling</h2>
 <p>I am a third-year architecture student with a minor in Data Science. My work explores how data-driven workflows and iterative programming can enhance architectural outcomes, turning abstract technical insights into tangible spaces.</p>
@@ -43,10 +37,90 @@
 <div><h2>Honors</h2><h3>Gargoyle Honor Society</h3><p>School of Architecture honor society, recognizing academic achievement and contributions to the discipline.</p><h3>James Scholar</h3><p>College of Fine and Applied Arts, spring 2026.</p></div>
 <div><h2>Skills</h2><h3>Design software</h3><p>Revit, Rhino, Grasshopper, AutoCAD, Twinmotion, Illustrator, Photoshop, Lightroom, Premiere Pro</p><h3>Programming and data</h3><p>Python, Java, data visualization, parametric scripting</p><h3>Technical</h3><p>Structural and building performance analysis, documentation, physical and digital modeling, electrical planning</p></div></section>
 
-<section class="sketch"><h2>From the sketchbook</h2><a class="zoom" href="img/sketchbook.jpg"><img src="img/sketchbook.jpg" width="1580" height="2000" loading="lazy" alt="Page of ink sketches of pavilions, canopies and massing ideas"></a></section>
+<section class="sketch"><h2>From the sketchbook</h2>
+<div class="row pair">
+<figure style="--r:0.997"><a href="img/sketch-street.jpg"><img src="img/sketch-street.jpg" width="1089" height="1092" loading="lazy" alt="A typical street in Delhi, India"></a><figcaption>A typical street in Delhi, India</figcaption></figure>
+<figure style="--r:1.707"><a href="img/sketch-escorial.jpg"><img src="img/sketch-escorial.jpg" width="797" height="467" loading="lazy" alt="San Lorenzo de El Escorial, Spain"></a><figcaption>San Lorenzo de El Escorial, Spain</figcaption></figure>
+<figure style="--r:0.749"><a href="img/sketch-house.jpg"><img src="img/sketch-house.jpg" width="511" height="682" loading="lazy" alt="Street house with tiled roofs"></a><figcaption>Street house with tiled roofs</figcaption></figure>
+</div><div class="row pair">
+<figure style="--r:2.396"><a href="img/sketch-elevation.jpg"><img src="img/sketch-elevation.jpg" width="1143" height="477" loading="lazy" alt="Bruce D. Nesbitt African American Cultural Center, Urbana, Illinois: annotated elevation"></a><figcaption>Bruce D. Nesbitt African American Cultural Center, Urbana, Illinois: annotated elevation</figcaption></figure>
+<figure style="--r:1.364"><a href="img/sketch-plan.jpg"><img src="img/sketch-plan.jpg" width="637" height="467" loading="lazy" alt="Nesbitt Center: floor plan with circulation notes"></a><figcaption>Nesbitt Center: floor plan with circulation notes</figcaption></figure>
+<figure style="--r:0.712"><a href="img/sketch-pencil.jpg"><img src="img/sketch-pencil.jpg" width="587" height="825" loading="lazy" alt="Etisalat Tower, Dubai"></a><figcaption>Etisalat Tower, Dubai</figcaption></figure>
+</div><div class="row pair">
+<figure style="--r:0.708"><a href="img/sketch-spire.jpg"><img src="img/sketch-spire.jpg" width="661" height="933" loading="lazy" alt="Wesley United Methodist Church, Urbana, Illinois"></a><figcaption>Wesley United Methodist Church, Urbana, Illinois</figcaption></figure>
+<figure style="--r:1.465"><a href="img/sketch-taj.jpg"><img src="img/sketch-taj.jpg" width="668" height="456" loading="lazy" alt="Taj Mahal, Agra, India"></a><figcaption>Taj Mahal, Agra, India</figcaption></figure>
+<figure style="--r:1.242"><a href="img/sketch-peristyle.jpg"><img src="img/sketch-peristyle.jpg" width="565" height="455" loading="lazy" alt="Roman peristyle house, annotated"></a><figcaption>Roman peristyle house, annotated</figcaption></figure>
+<figure style="--r:1.067"><a href="img/sketch-rotunda.jpg"><img src="img/sketch-rotunda.jpg" width="492" height="461" loading="lazy" alt="Domed rotunda"></a><figcaption>Domed rotunda</figcaption></figure>
+<figure style="--r:0.433"><a href="img/sketch-tower.jpg"><img src="img/sketch-tower.jpg" width="497" height="1149" loading="lazy" alt="Domed round tower"></a><figcaption>Domed round tower</figcaption></figure>
+</div></section>
 
 <a class="photo" href="#photography"><img src="img/photo-gergeti.jpg" width="2000" height="1125" loading="lazy" alt=""><span>Photography</span></a>
 </div>
+
+<!-- All work -->
+<article class="project hero" id="work"><div class="title"><h1 tabindex="-1">All work</h1><p>Seven projects, from full buildings to small experiments in form.</p></div>
+<nav class="fins" aria-label="Projects">
+<a class="fin c-round-barn" href="#round-barn"><span>Round barn</span><img src="img/barn-lead.jpg" alt="Cardboard model of the round barn beside folded, triangular roofs, lit from one side against black"></a>
+<a class="fin c-school" href="#school"><span>Elementary school</span><img src="img/school-facade.jpg" alt="Brick school facade with coloured vertical fins, seen from the street at sunset"></a>
+<a class="fin c-canopy" href="#canopy"><span>Webbed canopy</span><img src="img/canopy-walk.jpg" alt="Timber rooftop walkway curving under a translucent canopy at sunset"></a>
+<a class="fin c-truss" href="#truss"><span>Truss bridge</span><img src="img/truss-photo.jpg" alt="Two hands steadying an arched timber truss bridge model"></a>
+<a class="fin c-honeycomb" href="#honeycomb"><span>Honeycomb roof</span><img src="img/hex-roof.jpg" alt="Tilted white roof plane perforated by a honeycomb grid"></a>
+<a class="fin c-tar-creek" href="#tar-creek"><span>Tar Creek</span><img src="img/tar-b.jpg" alt="Section perspective of stilted structures linked by bridges across a valley"></a>
+<a class="fin c-studies" href="#studies"><span>Studies</span><img src="img/fold-1.jpg" alt="Folded, striped pavilion with two figures and trees on a peach ground"></a>
+</nav></article>
+
+<!-- Project: Round Barn Heritage Center -->
+<article class="project c-round-barn" id="round-barn">
+<header class="band"><div><h1 tabindex="-1">Round Barn Heritage Center</h1><p class="intro">The site of the Round Barn Banquet Center in Champaign, Illinois, is flat, barren, and mostly concrete. Our design gives it a terrain. Folded, triangular roofs rise around the preserved round barn to form a children’s museum and heritage center.</p><dl><div><dt>Project</dt><dd>Studio project with one partner, junior year, semester I</dd></div><div><dt>Tools</dt><dd>Rhino, AutoCAD, physical models</dd></div></dl></div>
+<a class="lead" href="img/barn-lead.jpg"><img src="img/barn-lead.jpg" width="2200" height="1000" loading="lazy" alt="Cardboard model of the round barn beside folded, triangular roofs, lit from one side against black"></a></header>
+<div class="body">
+<div class="row ">
+<figure style="--r:3.695"><a href="img/barn-section.jpg"><img src="img/barn-section.jpg" width="3000" height="812" loading="lazy" alt="Section through the new museum, with rooms below ground and the round barn behind"></a><figcaption>Section through the new museum, with rooms below ground and the round barn behind</figcaption></figure>
+</div>
+<div class="text"><h2>A barn for history, a terrain for play</h2><div><p>The historic barn pays homage to Champaign’s past, while the new buildings hold exhibits for interactivity, inspiration, and play. We consulted the owners of Champaign’s history museum and shaped the program around their needs.</p><p>My partner and I worked together through every phase, from site mapping and sketch models to the final drawings and renders.</p></div></div>
+<div class="text"><h2>Slopes that suggest a use</h2><div><p>We tested ideas through quick sketch models and chose one to develop. Its triangular planes turn flat ground into terrain, and each slope suggests a use: a shallow one can be a green terrace, a steeper one an overhang, with rooms sheltered below.</p></div></div>
+<div class="row ">
+<figure style="--r:0.983"><a href="img/barn-models.jpg"><img src="img/barn-models.jpg" width="1502" height="1528" loading="lazy" alt="Nine sketch models, each testing a different idea"></a><figcaption>Nine sketch models, each testing a different idea</figcaption></figure>
+<figure style="--r:1.159"><a href="img/barn-chosen.jpg"><img src="img/barn-chosen.jpg" width="803" height="693" loading="lazy" alt="The model we chose to develop, “Crystallize”"></a><figcaption>The model we chose to develop, “Crystallize”</figcaption></figure>
+</div>
+<div class="text"><h2>Six ways to shape a space</h2><div><p>Changing a form changes what it can hold. Alongside the models, we worked through six types of space in section to see how slope, height, and depth affect light, movement, and function.</p><p>Canyon narrows between leaning walls. Climb winds a ramp up through a tall peak. Perspective splits its roofs to frame the view. Underground steps below grade beneath a single slope. Isolate sets a quiet room inside a larger one. Work stacks its floors under a long roof and opens one side to daylight.</p><p>Together they gave us one family of forms that could serve very different programs, and they informed the final design.</p></div></div>
+<div class="row ">
+<figure style="--r:0.975"><a href="img/barn-types.jpg"><img src="img/barn-types.jpg" width="1425" height="1462" loading="lazy" alt="Typological study: six kinds of space in section"></a><figcaption>Typological study: six kinds of space in section</figcaption></figure>
+<figure style="--r:1.186"><a href="img/barn-sketches.jpg"><img src="img/barn-sketches.jpg" width="1634" height="1378" loading="lazy" alt="Early sketches of massing, circulation, and solar canopies"></a><figcaption>Early sketches of massing, circulation, and solar canopies</figcaption></figure>
+</div>
+<figure class="film tall"><video src="video/barn-falling.mp4" poster="img/video-falling.jpg" width="1200" height="900" muted loop playsinline controls preload="none" aria-label="Stop-motion film: a paper figure falls, walks, and climbs through four paper sections of folded buildings"></video><figcaption>“Falling”, a stop-motion film made with my partner: a paper figure tumbles through our sections, using each form in a different way</figcaption></figure>
+<div class="row ">
+<figure style="--r:1.318"><a href="img/barn-mounds.jpg"><img src="img/barn-mounds.jpg" width="1984" height="1505" loading="lazy" alt="Playing on the mounds"></a><figcaption>Playing on the mounds</figcaption></figure>
+</div>
+<div class="row ">
+<figure style="--r:1.000"><a href="img/barn-night.jpg"><img src="img/barn-night.jpg" width="1784" height="1784" loading="lazy" alt="Scenes at night"></a><figcaption>Scenes at night</figcaption></figure>
+<figure style="--r:1.000"><a href="img/barn-light.jpg"><img src="img/barn-light.jpg" width="1800" height="1800" loading="lazy" alt="Filtering light underground"></a><figcaption>Filtering light underground</figcaption></figure>
+</div>
+<div class="text"><h2>Each way of arriving has its own route</h2><div><p>The banquet center is removed and the round barn stays. The new museum bends around it, replacing flat concrete with roofs, planting, and paths. Toward the edge of the site, the folds shrink into timber mounds that children can sit on and climb, so play begins before the front door.</p><p>Visitors park to the northeast, off the main thoroughfare, where a ramp gives step-free access to the museum. Staff park to the northwest, beside the offices. Bike parking sits to the south, next to the existing bus stop. Separate routes keep cars, staff, and visitors on foot from crossing paths.</p></div></div>
+<div class="row ">
+<figure style="--r:1.243"><a href="img/barn-site.jpg"><img src="img/barn-site.jpg" width="2400" height="1931" loading="lazy" alt="Site plan"></a><figcaption>Site plan</figcaption></figure>
+</div>
+<div class="row ">
+<figure style="--r:1.067"><a href="img/barn-plans.jpg"><img src="img/barn-plans.jpg" width="2720" height="2550" loading="lazy" alt="Floor plans: first floor, second floor, and underground"></a><figcaption>Floor plans: first floor, second floor, and underground</figcaption></figure>
+<figure style="--r:1.107"><a href="img/barn-axo.jpg"><img src="img/barn-axo.jpg" width="924" height="835" loading="lazy" alt="Exploded axonometric, colored by program"></a><figcaption>Exploded axonometric, colored by program</figcaption></figure>
+</div>
+<div class="row ">
+<figure style="--r:2.770"><a href="img/barn-section-b.jpg"><img src="img/barn-section-b.jpg" width="2800" height="1011" loading="lazy" alt="Section across three levels, one of them below ground"></a><figcaption>Section across three levels, one of them below ground</figcaption></figure>
+</div>
+<div class="row ">
+<figure style="--r:2.367"><a href="img/barn-model-day.jpg"><img src="img/barn-model-day.jpg" width="1870" height="790" loading="lazy" alt="Detail model, with folded roofs gathered around the barn"></a><figcaption>Detail model, with folded roofs gathered around the barn</figcaption></figure>
+</div>
+<div class="row ">
+<figure style="--r:1.927"><a href="img/barn-site-model.jpg"><img src="img/barn-site-model.jpg" width="1860" height="965" loading="lazy" alt="Site model, showing buildings, mounds, and parking"></a><figcaption>Site model, showing buildings, mounds, and parking</figcaption></figure>
+<figure style="--r:2.691"><a href="img/barn-site-low.jpg"><img src="img/barn-site-low.jpg" width="1870" height="695" loading="lazy" alt="Site model at eye level"></a><figcaption>Site model at eye level</figcaption></figure>
+</div>
+<div class="row ">
+<figure style="--r:1.093"><a href="img/barn-model-top.jpg"><img src="img/barn-model-top.jpg" width="1771" height="1620" loading="lazy" alt="Site model, seen from above"></a><figcaption>Site model, seen from above</figcaption></figure>
+<figure style="--r:0.983"><a href="img/barn-context.jpg"><img src="img/barn-context.jpg" width="1117" height="1136" loading="lazy" alt="Site context, with the banquet hall to be removed in red"></a><figcaption>Site context, with the banquet hall to be removed in red</figcaption></figure>
+</div>
+</div>
+<nav class="next" aria-label="Project navigation"><a href="#work">All work</a><a class="c-school" href="#school">Next: Robert S. Abbott Elementary</a></nav>
+</article>
 
 <!-- Project: Robert S. Abbott Elementary -->
 <article class="project c-school" id="school">
@@ -225,7 +299,7 @@
 <figure style="--r:0.953"><a href="img/fold-e.jpg"><img src="img/fold-e.jpg" width="573" height="601" loading="lazy" alt="Punched curves"></a><figcaption>Punched curves</figcaption></figure>
 </div>
 </div>
-<nav class="next" aria-label="Project navigation"><a href="#work">All work</a><a class="c-school" href="#school">Next: Robert S. Abbott Elementary</a></nav>
+<nav class="next" aria-label="Project navigation"><a href="#work">All work</a><a class="c-round-barn" href="#round-barn">Next: Round Barn Heritage Center</a></nav>
 </article>
 
 <!-- Photography -->
@@ -278,11 +352,11 @@
 <figure style="--r:0.666"><a href="img/photo-valley-village.jpg"><img src="img/photo-valley-village.jpg" width="1333" height="2000" loading="lazy" alt="Rooftops, cypresses, and farmland"></a><figcaption>Rooftops, cypresses, and farmland</figcaption></figure>
 </div>
 </div>
-<nav class="next" aria-label="Page navigation"><a href="#work">All work</a><a class="c-school" href="#school">See the projects: Robert S. Abbott Elementary</a></nav>
+<nav class="next" aria-label="Page navigation"><a href="#work">All work</a><a class="c-round-barn" href="#round-barn">See the projects: Round Barn Heritage Center</a></nav>
 </article>
 </main>
 <footer id="contact"><h2>Let’s talk about a project</h2><p><a href="mailto:nair.aditya011@gmail.com">nair.aditya011@gmail.com</a></p><p><a href="https://www.linkedin.com/in/aditya--nair--/">LinkedIn</a> <a href="https://www.instagram.com/_aether_photography/">Photography on Instagram</a></p></footer>
 <dialog id="box" aria-label="Enlarged drawing"><img alt=""><p></p><div><button id="prev">Previous</button><button id="nextimg">Next</button><button id="close">Close</button></div></dialog>
-<script src="js/site.js?v=d46a1ede"></script>
+<script src="js/site.js?v=77dd4190"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ const route = first => {
   document.title = open ? open.querySelector('h1').textContent + ', Aditya Nair' : 'Aditya Nair portfolio';
   if (first === true && !id) return;
   const jump = y => scrollTo({ top: y, behavior: 'instant' });
-  if (open || id === 'home' || id === 'work' || !id) { jump(0); if (first !== true) (open || home).querySelector('h1').focus({ preventScroll: true }); }
+  if (open || id === 'home' || !id) { jump(0); if (first !== true) (open || home).querySelector('h1').focus({ preventScroll: true }); }
   else document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
 };
 addEventListener('hashchange', route);

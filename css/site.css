@@ -2,6 +2,7 @@
 :root{color-scheme:light;--ink:#1d1a17;--soft:#5d5750;--line:#d6d0c8;--paper:#fff;--gut:max(5vw,16px);--display:Anton,Impact,sans-serif;--c:#a8352a;--on:#fff}
 .c-school{--c:#a8352a;--on:#fff}.c-canopy{--c:#1d4a5c;--on:#fff}.c-truss{--c:#e3aa3c;--on:#1d1a17}
 .c-honeycomb{--c:#2a7180;--on:#fff}.c-tar-creek{--c:#54702f;--on:#fff}.c-studies{--c:#bd5119;--on:#fff}.c-photo{--c:#26342f;--on:#fff}
+.c-round-barn{--c:#161513;--on:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Alegreya Sans",Candara,Calibri,sans-serif;overflow-x:clip}
@@ -32,6 +33,16 @@ img{display:block;max-width:100%;height:auto}
 .fin span{flex:none;width:clamp(40px,4.4vw,66px);writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:flex-end;padding:18px 0;font:400 clamp(20px,2.1vw,31px)/1 var(--display);white-space:nowrap}
 .fin img{flex:1;width:0;height:100%;object-fit:cover}
 
+/* Home: one featured project, its white sky running up into the page */
+.front{height:auto;min-height:0;max-height:none}
+.feature{padding:clamp(12px,3vw,44px) var(--gut) 0;position:relative;z-index:1}
+.feature h2{font-size:clamp(28px,3.4vw,46px);color:#8f2f25;margin-bottom:.3em}
+.feature p{font-size:20px;max-width:44ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0!important}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;background:#1d1a17;color:#fff;border:2px solid #1d1a17}
+.go a+a{background:#fff;color:#1d1a17}.go a:hover{text-decoration:underline}
+.view img{width:100%}
+
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(48px,7vw,104px) var(--gut);max-width:1400px;margin:auto}
 .about h2{margin-bottom:.6em}.about p{font-size:20px}
 .portrait{aspect-ratio:4/5;object-fit:cover;width:100%}
@@ -47,7 +58,7 @@ img{display:block;max-width:100%;height:auto}
 .facts h2{margin-bottom:.6em}
 .sketch{padding:0 var(--gut) clamp(44px,6vw,88px);max-width:1400px;margin:auto}
 .sketch h2{margin-bottom:.5em}
-.sketch img{width:100%;height:clamp(300px,48vw,640px);object-fit:cover;object-position:50% 22%}
+.sketch{display:grid;gap:clamp(20px,2.6vw,36px)}.sketch h2{margin:0}
 
 .photo{display:block;position:relative;color:#1d1a17;text-decoration:none}
 .photo img{width:100%;height:clamp(260px,46vw,680px);object-fit:cover;object-position:70% 70%}
@@ -56,7 +67,8 @@ img{display:block;max-width:100%;height:auto}
 .photo:focus-visible{outline-offset:-6px}
 
 /* Project pages */
-.js .project,.js .off{display:none}.js .project.on{display:block}
+.js .project,.js .off{display:none}.js .project.on{display:block}.js .hero.on{display:flex}
+.c-round-barn :focus-visible{outline-color:#fff}.c-round-barn .body :focus-visible{outline-color:#1d1a17}
 .band{background:var(--c);color:var(--on);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,60px) var(--gut)}
 .lead img{width:100%;max-height:72vh;object-fit:cover}
 .intro{font-size:20px;line-height:1.45;margin:18px 0 22px}
@@ -66,6 +78,7 @@ img{display:block;max-width:100%;height:auto}
 .row figure{flex:var(--r) 1 0;margin:0}
 .row img{width:100%}
 .film{margin:0}.film video{display:block;width:100%;height:auto;background:#000}
+.film.tall video{width:auto;max-width:100%;max-height:84vh}
 figcaption{font-size:16px;color:var(--soft);margin-top:8px;line-height:1.35}
 .text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,64px);border-top:6px solid var(--c);padding-top:20px}
 .text p:last-child{margin:0}
@@ -105,7 +118,7 @@ button{font:700 17px "Alegreya Sans",sans-serif;min-height:44px;padding:0 18px;b
 }
 @media(max-width:600px){
  .top .name{display:none}.top nav{flex:1;justify-content:space-between;gap:6px;font-size:clamp(15px,4.3vw,17px)}
- .hero{height:auto;min-height:0;max-height:none}
+ .hero{height:auto;min-height:0;max-height:none}.view img{height:240px;object-fit:cover;object-position:62% 100%}
  .fins{flex-direction:column}
  .fin,.fin:first-child{flex:none!important;height:92px}
  .fin span{writing-mode:horizontal-tb;transform:none;width:52%;justify-content:flex-start;padding:0 16px;font-size:clamp(17px,5.4vw,22px)}
@@ -114,6 +127,7 @@ button{font:700 17px "Alegreya Sans",sans-serif;min-height:44px;padding:0 18px;b
  .portrait{aspect-ratio:1;max-width:240px}
  .row{flex-direction:column}.row figure{flex:none}
  .row img{max-height:78vh;object-fit:contain;object-position:left}
+ .sketch{display:block;columns:2;column-gap:16px}.sketch h2{column-span:all;margin-bottom:.6em}.sketch .row{display:contents}.sketch figure{break-inside:avoid;margin:0 0 22px}.sketch .row img{max-height:none}
  .row.pair{flex-direction:row;flex-wrap:wrap}.row.pair figure{flex:1 1 42%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fin{transition:none}}
